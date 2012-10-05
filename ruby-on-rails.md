@@ -46,8 +46,15 @@
       html = Capybara::Node::Simple.new(body)
       rows = html.find("table").all('tr')
       table = rows.map{ |r| r.all('th,td').map{ |c| c.text.strip } }
-      expected_users_table.diff!( table, { :surplus_col => true } )
+      expected_users_table.diff!( table )
     end
-これで動くはずだけど、`More than one column has the header` 例外が出て動かない………
+これで動く。
+
+featureファイルに、ブラウザで表示される通りのtableを expected にセットするとエラーになるので、注意すること。
+    Then I should see the following users:
+      |Email|Password|Confirm password||||
+      |email 1|password 1|confirm_password 1|Show|Edit|Destroy|
+      |email 2|password 2|confirm_password 2|Show|Edit|Destroy|
+      |email 4|password 4|confirm_password 4|Show|Edit|Destroy|
 
 http://blog.dharanasoft.com/2011/03/07/getting-started-with-cucumber-and-rails-3/
