@@ -40,4 +40,14 @@
     $ rails generate cucumber_rails_training_wheels:feature user email:string name:string age:integer
 
 
+自動生成される feature に含まれる tableish はdeprecated されているので、修正すること。
+
+    Then /^I should see the following users:$/ do |expected_users_table|
+      html = Capybara::Node::Simple.new(body)
+      rows = html.find("table").all('tr')
+      table = rows.map{ |r| r.all('th,td').map{ |c| c.text.strip } }
+      expected_users_table.diff!( table, { :surplus_col => true } 
+    end
+これで動くはずだけど、`More than one column has the header` 例外が出て動かない………
+
 http://blog.dharanasoft.com/2011/03/07/getting-started-with-cucumber-and-rails-3/
