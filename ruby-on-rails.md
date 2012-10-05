@@ -50,7 +50,19 @@
     end
 これで動く。
 
+自動生成される feature に含まれる tableish はdeprecated されているので、修正すること。
+
+    Then /^I should see the following users:$/ do |expected_users_table|
+      html = Capybara::Node::Simple.new(body)
+      rows = html.find("table").all('tr')
+      table = rows.map{ |r| r.all('th,td').map{ |c| c.text.strip } }
+      expected_users_table.diff!( table )
+    end
+これで動く。
+
+
 featureファイルに、ブラウザで表示される通りのtableを expected にセットするとエラーになるので、注意すること。
+
     Then I should see the following users:
       |Email|Password|Confirm password||||
       |email 1|password 1|confirm_password 1|Show|Edit|Destroy|
