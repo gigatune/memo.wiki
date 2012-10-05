@@ -8,7 +8,7 @@
 --
     /* Gemfile の中身 */
     (略)
-    group :development, :test do
+    group :test do
       gem 'rspec-rails'
       gem 'cucumber-rails'
       gem 'capybara'
@@ -46,7 +46,7 @@
       html = Capybara::Node::Simple.new(body)
       rows = html.find("table").all('tr')
       table = rows.map{ |r| r.all('th,td').map{ |c| c.text.strip } }
-      expected_users_table.diff!( table, { :surplus_col => true } 
+      expected_users_table.diff!( table, { :surplus_col => true } )
     end
 これで動くはずだけど、`More than one column has the header` 例外が出て動かない………
 
