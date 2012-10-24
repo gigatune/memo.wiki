@@ -70,3 +70,33 @@ featureファイルに、ブラウザで表示される通りのtableを expecte
       |email 4|password 4|confirm_password 4|Show|Edit|Destroy|
 
 http://blog.dharanasoft.com/2011/03/07/getting-started-with-cucumber-and-rails-3/
+
+# Rails でアソシエーション
+
+## 多対多、かつ、モデル名を別名で
+
+:source オプションを使えば良い。
+
+* User モデルが 複数の Post インスタンスを保持
+* User と Post の関係は foos という名前をつけることにする
+* User.jacks で、foos関係のある Post インスタンスを取得したい
+
+### マイグレーション作成
+
+    rails g migration foos user:reference post:reference
+
+
+### モデルにメソッド(?)を追加
+
+User.rb
+
+    has_many :jacks, :through => :foos, :source => :post
+    has_many :foos  # ← 中間テーブルを使う時には、この行を忘れがち
+
+### ビュー内で使ってみる
+
+hoge.html.erb
+
+    <% @user.jacks.each do |post| %>
+        <%= post.body %>    # ← post モデルに body メソッド(属性?)がある場合の例
+    <% end %>
