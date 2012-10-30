@@ -26,3 +26,20 @@
 
     link：https://developer.apple.com/library/ios/#qa/qa1480/_index.html
 http://stackoverflow.com/questions/2201216/is-there-a-simple-way-of-converting-an-iso8601-timestamp-to-a-formatted-nsdate
+
+なお、ユニットテストは以下のようにして検証。
+
+    - (void)testDateConvert
+    {
+        NSString *dateString= @"2012-10-24T07:21:49Z";
+        NSDate *date = [Utils parseISO8601:dateString];
+        NSCalendar *calendar = [NSCalendar currentCalendar];
+        NSDateComponents *dateComps = [calendar components:NSYearCalendarUnit | NSMonthCalendarUnit | NSDayCalendarUnit | NSHourCalendarUnit | NSMinuteCalendarUnit | NSSecondCalendarUnit  fromDate:date];
+
+        STAssertEquals(dateComps.year, 2012, @"year");
+        STAssertEquals(dateComps.month, 10, @"month");
+        STAssertEquals(dateComps.day, 24, @"day");
+        STAssertEquals(dateComps.hour, 7, @"day");
+        STAssertEquals(dateComps.minute, 21, @"day");
+        STAssertEquals(dateComps.second, 49, @"day");
+    }
