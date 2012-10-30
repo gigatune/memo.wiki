@@ -1,10 +1,13 @@
-#  アカウントとパスワード保存
+
+***
+
+## アカウントとパスワード保存
 
 * LKKeychain ( http://cocoadays.blogspot.jp/2011/05/ios-keychain-services-lkkeychain.html ) を使うと楽
 * LKKeychain は ARC未対応なので、[Compile Sources]で Compiler Flags に '''-fno-objc-arc''' をセットすること
 * その場合、Link Binary with Libraries で Security.framework を追加すること
 
-# ISO8601日付フォーマットをNSDateに変換
+## ISO8601日付フォーマットをNSDateに変換
 
     NSDateFormatter* formatter = [[NSDateFormatter alloc] init];
     [formatter setDateFormat:@"yyyy-MM-dd'T'HH:mm:ssZ"];
