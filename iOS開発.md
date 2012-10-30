@@ -1,4 +1,3 @@
-
 ***
 
 ## アカウントとパスワード保存
@@ -18,8 +17,8 @@
     NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
     [dateFormatter setDateFormat:@"yyyy-MM-ddEHH:mm:ssZ"];
 
-とかいろいろネットに資料があるけど、iOS 5 ではうまく行かず。
-(検証してから書いてる??)
+とかいろいろネットに資料があるけど、iOS SDK 5.1 ではうまく行かず。
+(本当に検証してから書いてるの??)
 
 うまく行ったのはこのコード。
 
