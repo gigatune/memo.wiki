@@ -45,3 +45,44 @@ http://stackoverflow.com/questions/2201216/is-there-a-simple-way-of-converting-a
         STAssertEquals(dateComps.minute, 21, @"day");
         STAssertEquals(dateComps.second, 49, @"day");
     }
+
+## エラー処理
+
+NSError を使ったエラー処理 ( throw ~ catch を使う方が王道かもしれないけど )
+
+メッセージの返り値の BOOL で成功/失敗をエラー判定すると、何かを受け取るメッセージを書けなくなるので、NSError を使って処理。
+
+メッセージを投げる方 (Hogeクラスにfooメッセージを送って、NSArray型の何かが返って来ることを想定)
+
+    NSError *error = nil;
+    NSArray *array = [Hoge fooWitherror:&error]
+    if( error == nil ){
+          // array を使った処理
+    }else{
+         // foo メッセージに失敗した時の処理
+    }
+
+メッセージを受ける方
+
+Hoge.h
+
+    (略)
+    + (NSArray *)fooWithError:(NSError **)error;
+    (略
+
+Hoge.m
+
+    (略)
+    + (NSArray *)fooWithError:(NSError **)error{
+        // 色々処理
+        if ( エラーが起きた場合 ){
+            NSMutableDictionary* errDetails = [NSMutableDictionary dictionary];
+            [errDetails setValue:@"エラーメッセージ" forKey:NSLocalizedDescriptionKey];
+            *error = [NSError errorWithDomain:@"world" code:200 userInfo:errDetails];
+            return [NSArray array];  // Arrayを返すメソッドなので空のArrayを返す
+        }
+        // 正常処理
+        return ~~~~~ ;
+    }
+    (略
+
