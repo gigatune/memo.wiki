@@ -68,7 +68,9 @@ eadadc7 HEAD@{6}: commit: debug : 速度調整のスライダー対応が、PHP�
 ```
 $ git rebase -i HEAD~1 (f0ad517 コミットを editに変更して保存)
 $ git commit --amend --author='gigatune'
+$ git rebase --continue
 ```
+
 (git rebase -i HEAD~1の画面)
 ```
 pick f0ad517 add : ワイルドカードをサポート #25
