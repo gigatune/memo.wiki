@@ -60,3 +60,12 @@ fc9a121 HEAD@{4}: pull: Fast-forward
 69b8a18 HEAD@{5}: commit: debug : phpページに、スライダーの js/css がインクルードされていない不具合を修正
 eadadc7 HEAD@{6}: commit: debug : 速度調整のスライダー対応が、PHPページに適用されていなかったのを修正
 ```
+
+### 対処方法
+
+「なぜそうなったか」を理解するのは重要だけど、ちょっと時間の余裕がないので、暫定対応として、ログを強制的に修正。
+
+```
+$ git rebase -i HEAD~1 (f0ad517 コミットを editに変更して保存)
+$ git commit --amend --author='gigatune'
+```
