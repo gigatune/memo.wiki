@@ -49,3 +49,14 @@ Date:   Fri Apr 5 01:49:42 2013 +0900
 
     debug : 速度調整のスライダー対応が、PHPページに適用されていなかったのを修正
 ```
+
+### git reflogを見てみる
+```
+f0ad517 HEAD@{0}: commit (amend): add : ワイルドカードをサポート #25
+fc9a121 HEAD@{1}: reset: moving to HEAD^
+59da757 HEAD@{2}: commit (amend): add : ワイルドカードをサポート #25
+5334c93 HEAD@{3}: commit: add : ワイルドカードをサポート
+fc9a121 HEAD@{4}: pull: Fast-forward
+69b8a18 HEAD@{5}: commit: debug : phpページに、スライダーの js/css がインクルードされていない不具合を修正
+eadadc7 HEAD@{6}: commit: debug : 速度調整のスライダー対応が、PHPページに適用されていなかったのを修正
+```
