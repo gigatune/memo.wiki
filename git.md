@@ -13,7 +13,7 @@
   519*
   520  git push origin master
   521  git reset --soft HEAD^
-
+  ...
   525  git push -f origin HEAD^:master
   526  git status
   527  git commit --amend -m "add : ワイルドカードをサポート #25"
