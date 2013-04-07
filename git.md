@@ -22,14 +22,14 @@
   530  git push origin master
 ```
 
-bitbucketで見ると
+### bitbucketで見ると
 ``` 
 other User     f0ad517    add : ワイルドカードをサポート #25
 Gigatune       69b8a18    debug : phpページに、スライダーの js/css がインクルードされていない不具合を修正
 Gigatune       eadadc7    debug : 速度調整のスライダー対応が、PHPページに適用されていなかったのを修正
 ```
 
-git logを見ると
+### git logを見ると
 ```
 ommit f0ad517cd9b479f054df61cd2a1aa54f621133f6
 Author: other user
