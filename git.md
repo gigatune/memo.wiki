@@ -1,0 +1,51 @@
+# git のいろいろ
+
+
+## gitのコミットメッセージ修正でハマった事例
+
+コミット f0ad517 のauthorがおかしくなってる。
+
+### gigatuneユーザが実行したコマンド履歴
+```
+  516  git status
+  517  git commit -a -m "add : ワイルドカードをサポート"
+  518  git push origin master
+  519*
+  520  git push origin master
+  521  git reset --soft HEAD^
+
+  525  git push -f origin HEAD^:master
+  526  git status
+  527  git commit --amend -m "add : ワイルドカードをサポート #25"
+  528  git status
+  529  git push -f origin HEAD^:master
+  530  git push origin master
+```
+
+bitbucketで見ると
+``` 
+other User     f0ad517    add : ワイルドカードをサポート #25
+Gigatune       69b8a18    debug : phpページに、スライダーの js/css がインクルードされていない不具合を修正
+Gigatune       eadadc7    debug : 速度調整のスライダー対応が、PHPページに適用されていなかったのを修正
+```
+
+git logを見ると
+```
+ommit f0ad517cd9b479f054df61cd2a1aa54f621133f6
+Author: other user
+Date:   Fri Apr 5 02:02:24 2013 +0900
+
+    add : ワイルドカードをサポート #25
+
+commit 69b8a188c344741eb39ffb3493f961fafb6c6d9e
+Author: gigatune
+Date:   Fri Apr 5 01:53:42 2013 +0900
+
+    debug : phpページに、スライダーの js/css がインクルードされていない不具合を修正
+
+commit eadadc7caf862b4281231c19a73e348da62f79e9
+Author: gigatune
+Date:   Fri Apr 5 01:49:42 2013 +0900
+
+    debug : 速度調整のスライダー対応が、PHPページに適用されていなかったのを修正
+```
