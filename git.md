@@ -66,9 +66,12 @@ eadadc7 HEAD@{6}: commit: debug : 速度調整のスライダー対応が、PHP�
 「なぜそうなったか」を理解するのは重要だけど、ちょっと時間の余裕がないので、暫定対応として、ログを強制的に修正。
 
 ```
-$ git rebase -i HEAD~1 (f0ad517 コミットを editに変更して保存)
+$ git rebase -i HEAD~1  # (f0ad517 コミットを editに変更して保存)
 $ git commit --amend --author='gigatune'
 $ git rebase --continue
+
+# bitbucketレポジトリに反映
+$ git push -f origin master
 ```
 
 (git rebase -i HEAD~1の画面)
