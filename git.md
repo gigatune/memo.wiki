@@ -1,5 +1,27 @@
 # git のいろいろ
 
+## git push origin master でエラー
+
+```
+$ git push origin master
+To git@xxxxxxxxxxxxxxxxxxxx
+ ! [rejected]        master -> master (non-fast-forward)
+error: failed to push some refs to 'xxxxxxxxxxxxxxxxxxxxxxxxx'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. Merge the remote changes (e.g. 'git pull')
+hint: before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+というエラーが出てoriginにpushできず。
+
+reflog は以下の通り
+```
+$ git reflog
+3a6ca23 HEAD@{0}: commit: modify : UIをボタンに変更。選択肢も修正 #27
+ade42d6 HEAD@{1}: reset: moving to HEAD@{1}
+112a5a7 HEAD@{2}: commit: modify : スライダーを削除
+ade42d6 HEAD@{3}: commit: modify : word spec の変更
+```
 
 ## gitのコミットメッセージ修正でハマった事例
 
