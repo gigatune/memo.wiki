@@ -21,6 +21,11 @@ $ git reflog
 ade42d6 HEAD@{1}: reset: moving to HEAD@{1}
 112a5a7 HEAD@{2}: commit: modify : スライダーを削除
 ade42d6 HEAD@{3}: commit: modify : word spec の変更
+2c32bed HEAD@{4}: rebase -i (finish): returning to refs/heads/master
+2c32bed HEAD@{5}: commit (amend): add : ワイルドカードをサポート #25
+f0ad517 HEAD@{6}: cherry-pick
+69b8a18 HEAD@{7}: checkout: moving from master to 69b8a188c344741eb39ffb3493f961fafb6c6d9e
+f0ad517 HEAD@{8}: rebase: aborting
 ```
 
 git show-branch は以下の通り
