@@ -25,8 +25,17 @@ ade42d6 HEAD@{3}: commit: modify : word spec の変更
 
 git show-branch は以下の通り
 ```
-$ git show-branch
-[master] modify : UIをボタンに変更。選択肢も修正 #27
+$ git show-branch master origin/master
+* [master] modify : UIをボタンに変更。選択肢も修正 #27
+ ! [origin/master] debug : cookieを修正 #22
+--
+*  [master] modify : UIをボタンに変更。選択肢も修正 #27
+*  [master^] modify : word spec
+*  [master~2] add : ワイルドカードをサポート #25
+ + [origin/master] debug : cookieを修正 #22
+ + [origin/master^] add : ワイルドカードをサポート #25
+ + [origin/master~2]  debug : スライダーに関する css が読み込まれていない不具合を修正
+*+ [master~3] debug : phpページに、スライダーの js/css がインクルードされていない不具合を修正
 ```
 
 ## gitのコミットメッセージ修正でハマった事例
