@@ -23,6 +23,12 @@ ade42d6 HEAD@{1}: reset: moving to HEAD@{1}
 ade42d6 HEAD@{3}: commit: modify : word spec の変更
 ```
 
+git show-branch は以下の通り
+```
+$ git show-branch
+[master] modify : UIをボタンに変更。選択肢も修正 #27
+```
+
 ## gitのコミットメッセージ修正でハマった事例
 
 コミット f0ad517 のauthorがおかしくなってる。
