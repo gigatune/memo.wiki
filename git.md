@@ -1,5 +1,14 @@
 # git のいろいろ
 
+## .gitconfig で、名前/メールアドレスが間違っていた場合の対処
+
+```
+git rebase -i (修正したい一番最初のコミットの一つ前のmd5の値)
+# コミットログが出てくるので、修正したいコミットの行の pick を e に変更して保存
+git commit --amend --author="名前 <メールアドレス>"
+git rebase --continue
+```
+
 ## git push origin master でエラー
 
 ```
