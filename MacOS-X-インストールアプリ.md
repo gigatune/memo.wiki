@@ -1,4 +1,7 @@
-# MacOS X の新環境を用意する時にインストールするアプリ
+## MacOS環境で役立つフリーソフト。
+(基本的にターミナルとEmacsがあれば十分な人間なので、あまり追加ソフトは使ってないです・・・)
+
+## 使っているアプリ
 
 * iTerm 2 ( http://www.iterm2.com/ )
  ターミナルソフト
@@ -24,7 +27,7 @@
 * Adobe Source Code Pro ( http://sourceforge.net/projects/sourcecodepro.adobe/ )
  フォント(アプリじゃないけど)
 
-# これから試してみる便利そうなアプリ
+## これから試してみる便利そうなアプリ
 
 * Kool Clip ( http://www.kudang.com/koolclip/download.html )
  クリップボード拡張
