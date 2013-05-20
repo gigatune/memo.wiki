@@ -1,4 +1,4 @@
-MacOS X の新環境を用意する時にインストールするアプリ
+# MacOS X の新環境を用意する時にインストールするアプリ
 
 * iTerm 2 ( http://www.iterm2.com/ )
  ターミナルソフト
@@ -17,3 +17,14 @@ MacOS X の新環境を用意する時にインストールするアプリ
 
 * mi ( http://www.mimikaki.net/ )
  エディタ
+
+* Growl ( http://growl.info/ )
+ 通知ソフト
+
+# これから試してみる便利そうなアプリ
+
+* Kool Clip ( http://www.kudang.com/koolclip/download.html )
+ クリップボード拡張
+
+* Skitch ( http://evernote.com/intl/jp/skitch/ )
+ スクリーンショット取得
