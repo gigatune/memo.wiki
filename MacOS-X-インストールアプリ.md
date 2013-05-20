@@ -21,6 +21,9 @@
 * Growl ( http://growl.info/ )
  通知ソフト
 
+* Adobe Source Code Pro ( http://sourceforge.net/projects/sourcecodepro.adobe/ )
+ フォント(アプリじゃないけど)
+
 # これから試してみる便利そうなアプリ
 
 * Kool Clip ( http://www.kudang.com/koolclip/download.html )
