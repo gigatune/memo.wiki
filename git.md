@@ -1,6 +1,61 @@
 # git のいろいろ
 
-## ローカル管理していたgitリポジトリを、新たに作ったWeb-Davのgitリポジトリにpushする
+### git merge で変更点が消えた
+
+ブランチは
+* master
+* hoge
+* feature
+の3つのブランチが存在。
+
+1. master から hoge を派生
+1. hoge を修正
+1. master から feature を派生
+1. feature に機能追加
+1. master に feature の修正点をマージ
+1. hoge に master をマージ
+したたころ、うまくいかなかった。
+
+| 日付 | featureでの変更 | hogeでのコマンド |
+|:-----------|:------------|:------------|
+| 2013/05/30 11:00 | git checkout -b hoge |        |
+| 2013/05/31 09:00    |      |  a.txt を編集 / git commit / (4f3)   |
+| 〜〜〜 |  | 〜〜〜 |
+| 2013/06/01 12:00    |   xxxx.txt を編集 / git commit (d8e) |        |
+| 2013/06/03 08:00    |   |  git merge branch (6ef)       |
+()内は、コミットのハッシュ
+
+結果、a.txt が master の内容に戻っていた。
+
+git reflog と、hogeブランチの git log のハッシュキーを付きあわせてみると、以下の通り。
+
+| --- |	--- | --- | reflog | hogeブランチのlog | -- |
+|:----|:-----|:------|:-----|:------|:-----|
+| 015 |	HEAD@{}	| commit: | (merge): Merge branch master into hoge | | |
+| 014 |	HEAD@{} | checkout: | moving from master to hoge | |
+| 013 |	HEAD@{}	| commit | comment_013 | comment_013 | featureブランチでの変更コメント |
+| 012 |	HEAD@{} | merge: | feature: Fast-forward | featureブランチでの変更コメント |
+| 011 |	HEAD@{} | checkout: | moving from feature to master |
+| 010 |	HEAD@{} | commit: | comment_010	| comment_010 | featureブランチでの変更コメント |
+| d8e | HEAD@{} | commit: | xxx.txtを編集 |  xxx.txtを編集| featureブランチでの変更コメント|
+| 009 | HEAD@{} | merge: | master Fast-forward | | |
+| 008 | HEAD@{} | checkout: | moving from master to feature | | |
+| 007 | HEAD@{} | checkout: | moving from 007 to master | | |
+| 006 | HEAD@{} | commit: | comment_006 |  | hogeブランチでの変更コメント |
+| 005 | HEAD@{} | commit: | comment_005 |  | hogeブランチでの変更コメント |
+| 4f3 | HEAD@{} | commit: | a.txtを編集 |  | hogeブランチでの変更コメント |
+| 004 | HEAD@{} | commit: | comment_004 |  | hogeブランチでの変更コメント |
+| 003 | HEAD@{} | commit: | moving from hoge to 003 | |	|
+| 003 |	HEDA@{} | commit: | comment_003 | comment_003 | |
+| 002 | HEAD@{} | commit: | comment_002 | comment_002 |	|
+| 001 | HEAD@{} | commit: | comment_001 | comment_002 |	|
+
+hogeブランチでmasterをmergeしたところ、004〜006の変更が消えたように見える。。。。。
+
+
+
+
+### ローカル管理していたgitリポジトリを、新たに作ったWeb-Davのgitリポジトリにpushする
 
 ローカル管理しているgitディレクトリは local.git 、http://dummy.com/git/hoge.git がbareレポジトリ 、Web-Davのユーザ名は USER とする。
 
@@ -18,7 +73,7 @@ $ git push origin branch-1
 ```
 
 
-## .gitconfig で、名前/メールアドレスが間違っていた場合の対処
+### .gitconfig で、名前/メールアドレスが間違っていた場合の対処
 
 ```
 git rebase -i (修正したい一番最初のコミットの一つ前のmd5の値)
@@ -27,7 +82,7 @@ git commit --amend --author="名前 <メールアドレス>"
 git rebase --continue
 ```
 
-## git push origin master でエラー
+### git push origin master でエラー
 
 ```
 $ git push origin master
@@ -70,12 +125,12 @@ $ git show-branch master origin/master
 *+ [master~3] debug : phpページに、スライダーの js/css がインクルードされていない不具合を修正
 ```
 
-## gitのコミットメッセージ修正でハマった事例
+### gitのコミットメッセージ修正でハマった事例
 
 コミット f0ad517 のauthorがおかしくなってる。
 ※ git では、author と commit は違うので、挙動としては正しかった(追記)
 
-### gigatuneユーザが実行したコマンド履歴
+#### gigatuneユーザが実行したコマンド履歴
 ```
   516  git status
   517  git commit -a -m "add : ワイルドカードをサポート"
@@ -92,14 +147,14 @@ $ git show-branch master origin/master
   530  git push origin master
 ```
 
-### bitbucketで見ると
+#### bitbucketで見ると
 ``` 
 other User     f0ad517    add : ワイルドカードをサポート #25
 Gigatune       69b8a18    debug : phpページに、スライダーの js/css がインクルードされていない不具合を修正
 Gigatune       eadadc7    debug : 速度調整のスライダー対応が、PHPページに適用されていなかったのを修正
 ```
 
-### git logを見ると
+#### git logを見ると
 ```
 ommit f0ad517cd9b479f054df61cd2a1aa54f621133f6
 Author: other user
@@ -120,7 +175,7 @@ Date:   Fri Apr 5 01:49:42 2013 +0900
     debug : 速度調整のスライダー対応が、PHPページに適用されていなかったのを修正
 ```
 
-### git reflogを見てみる
+#### git reflogを見てみる
 ```
 f0ad517 HEAD@{0}: commit (amend): add : ワイルドカードをサポート #25
 fc9a121 HEAD@{1}: reset: moving to HEAD^
@@ -131,7 +186,7 @@ fc9a121 HEAD@{4}: pull: Fast-forward
 eadadc7 HEAD@{6}: commit: debug : 速度調整のスライダー対応が、PHPページに適用されていなかったのを修正
 ```
 
-### 対処方法
+#### 対処方法
 
 「なぜそうなったか」を理解するのは重要だけど、ちょっと時間の余裕がないので、暫定対応として、ログを強制的に修正。
 
