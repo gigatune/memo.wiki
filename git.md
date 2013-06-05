@@ -52,6 +52,17 @@ git reflog と、hogeブランチの git log のハッシュキーを付きあ�
 
 hogeブランチでmasterをmergeしたところ、004〜006の変更が消えたように見える。。。。。
 
+```
+git log --graph --pretty=oneline --abbrev-commit
+
+*   6ef00a2 Merge branch 'master' into hoge
+|\
+| * 013 comment_013
+| * 010	comment_010
+| * d8e	xxx.txt	を編集
+* | 003	comment_003
+* | 002	comment_002
+```
 
 
 
