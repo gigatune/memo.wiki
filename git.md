@@ -1,5 +1,23 @@
 # git のいろいろ
 
+## ローカル管理していたgitリポジトリを、新たに作ったWeb-Davのgitリポジトリにpushする
+
+ローカル管理しているgitディレクトリは local.git 、http://dummy.com/git/hoge.git がbareレポジトリ 、Web-Davのユーザ名は USER とする。
+
+```
+$ cd local.git/
+$ git remote add origin http://dummy.com/git/hoge.git
+$ vi .git/config     # USER を追記
+-----
+[remote "origin"]
+        url = http://USER@dummy.com/git/hoge.git
+        fetch = +refs/heads/*:refs/remotes/origin/*
+-----
+$ git push origin master
+$ git push origin branch-1
+```
+
+
 ## .gitconfig で、名前/メールアドレスが間違っていた場合の対処
 
 ```
