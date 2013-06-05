@@ -64,7 +64,26 @@ git log --graph --pretty=oneline --abbrev-commit
 * | 002	comment_002
 ```
 
+```
+git log --graph --decorate --pretty=oneline --abbrev-commit
 
+*   6ef00a2 (HEAD, hoge) Merge branch 'master' into hoge
+|\
+| * 351f83e (origin/master) comment
+| * c57c92f (feature) ---
+| * 552491b ---
+| * d8e6ecf ---
+| * 247180d ---
+| * 187c192 ---
+| * 8984ee7 ---
+* | 5c4d8ff (origin/hoge) ---
+* | ef5412a ---
+* | 4f356e3 ---
+* | 27f3db7 ---
+* | b750707 ---
+|/
+* 2acf350 ----
+```
 
 ### ローカル管理していたgitリポジトリを、新たに作ったWeb-Davのgitリポジトリにpushする
 
