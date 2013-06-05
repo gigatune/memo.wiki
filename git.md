@@ -16,6 +16,21 @@
 1. hoge に master をマージ
 したたころ、うまくいかなかった。
 
+#### 解決しました。
+
+```
+git checkout 08841b3 -b aaa   # hogeの最終状態を aaa ブランチとして取り出し
+git checkout 351f83e0b22a55b1967811ac6cb18eb5b1ed -b master_featured   # masterブランチの最新状態を master_featured として取り出し
+git checkout aaa
+git merge master_featured
+(コンフリクトを手動で修正)
+```
+aaa <-> animation, master <-> master_featured と対比させれば同じ事をしてるんだけど、なんで最初はダメだったのだろう・・・・・
+
+
+
+
+
 | 日付 | featureでの変更 | hogeでのコマンド |
 |:-----------|:------------|:------------|
 | 2013/05/30 11:00 | git checkout -b hoge |        |
