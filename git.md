@@ -52,6 +52,34 @@ git reflog と、hogeブランチの git log のハッシュキーを付きあ�
 
 hogeブランチでmasterをmergeしたところ、004〜006の変更が消えたように見える。。。。。
 
+
+#### reset hard で変更点を把握できることは確認済み
+
+```
+git reflog
+6ef00a2 HEAD@{27}: commit (merge): Merge branch 'master' into hoge
+5c4d8ff HEAD@{28}: checkout: moving from master to hoge
+351f83e HEAD@{29}: commit: ---
+c57c92f HEAD@{30}: merge feature: Fast-forward
+247180d HEAD@{31}: checkout: moving from feature to master
+c57c92f HEAD@{32}: commit: ---- (featureの変更3)
+552491b HEAD@{33}: commit: ----	(featureの変更2)
+d8e6ecf HEAD@{34}: commit: ----	(featureの変更1)
+247180d HEAD@{35}: merge master: Fast-forward
+82017dd HEAD@{36}: checkout: moving from master to feature
+247180d HEAD@{37}: checkout: moving from 08841b3a4bcf5437cb0532e61696197404363205 to master
+08841b3 HEAD@{38}: commit: hogeの変更
+(snip)
+6720ba0 HEAD@{54}: commit: hogeの変更 (a.txt)
+5c4d8ff HEAD@{55}: checkout: moving from animation to 5c4d8ff23c65b0
+5c4d8ff HEAD@{56}: commit: ---
+ef5412a HEAD@{57}: commit: ---
+b38ccd2 HEAD@{58}: commit: ---
+```
+
+git reset --hard 08841b3 
+をすると、a.txt は、修正済みの状態になる。
+
 ```
 git log --graph --pretty=oneline --abbrev-commit
 
