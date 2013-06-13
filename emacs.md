@@ -144,7 +144,7 @@ js2-bounce-indent-flag nil)
 ;; See docs
 ;;(define-key anything-map "\C-e" 'anything-execute-persistent-action)
 
-
+```
 
 http://www.goodpic.com/mt/archives2/2012/01/emacs_js2-mode_jade-mode.html
 https://sites.google.com/site/genyamaguchi0/emacs
