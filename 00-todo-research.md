@@ -1,0 +1,5 @@
+- ZenCoding
+- .emacs , 追加パッケージ の最適解
+- backbone.js
+- jquery の D&D
+- clean code の書き方
