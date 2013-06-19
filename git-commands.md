@@ -44,5 +44,5 @@
 
 ## Level.5
 - git cherry-pick xxxxxxxxxxxxxx
-- git checkout --ther6eis xxxx
+- git checkout --theirs xxxx
 - git checkout --ours xxxx
