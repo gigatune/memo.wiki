@@ -41,3 +41,8 @@
 - git pull
 - git remote add xxx http://xxx.xxx.xxx/xxxxxx.git/
 - git remote -v
+
+## Level.5
+- git cherry-pick xxxxxxxxxxxxxx
+- git checkout --ther6eis xxxx
+- git checkout --ours xxxx
