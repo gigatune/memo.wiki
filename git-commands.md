@@ -16,6 +16,7 @@
 - git log
 - git tag -a XXXXX -m XXXXXX
 - git tag
+- git show XXXXXXXXXXXXXXXXXXX:XXXXX
 
 ## Level.2
 - git checkout HEAD xxxxx
