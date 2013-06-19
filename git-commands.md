@@ -46,3 +46,4 @@
 - git cherry-pick xxxxxxxxxxxxxx
 - git checkout --theirs xxxx
 - git checkout --ours xxxx
+- git show HEAD:xxxxx
