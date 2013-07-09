@@ -5,6 +5,19 @@
 
 http://d.hatena.ne.jp/gan2/20070704/1183522644
 
+## ZenCoding で、<TAB>を押した時にzenが起動するのを変更
+
+<TAB>を押した時はインデントしてほしいので、以下のように .init.el を変更
+```
+;; zencoding-mode
+(require 'zencoding-mode)
+(add-hook 'sgml-mode-hook 'zencoding-mode)
+(define-key zencoding-mode-keymap (kbd "C-i") 'zencoding-expand-yas)
+(define-key zencoding-mode-keymap( kbd "\t" ) 'yas-expand-from-trigger-key)
+```
+※ ZenCodingを無効にして M-x describe-key <TAB> でキーバインドを調べたら yas-expand-from-trigger-key が返ってきたので、それを利用した。
+
+
 ## el -> elc のコンパイル
 
 > M-x byte-compile RET ~/.emacs.d/site-lisp/hoge.el
