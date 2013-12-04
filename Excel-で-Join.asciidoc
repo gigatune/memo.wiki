@@ -1,0 +1,25 @@
+Excelで特定の列を下に走査してjoinするVBA
+
+----
+result_cell = "A1"    ' joinの結果を保存するセル
+search_column = 1     ' 走査する列(A列なら1, B列なら2 ...)
+search_start_row = 5  ' この行から下に走査する
+search_max_row = 200  ' 走査する最大行数
+
+
+For needle_row = search_start_row To search_max_row
+    
+    target_value = Cells(needle_row, search_column)
+    If (target_value = "") Then
+        Exit For
+    End If
+    
+    If (Range(result_cell).Value <> "") Then
+        Separator = ","
+    Else
+        Separator = ""
+    End If
+    
+    Range(result_cell).Value = Range(result_cell).Value & Separator & target_value
+Next
+----
