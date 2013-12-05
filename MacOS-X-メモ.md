@@ -26,6 +26,16 @@
 * Adobe Source Code Pro ( http://sourceforge.net/projects/sourcecodepro.adobe/ )
  フォント(アプリじゃないけど)
 
+* Better Touch Tool ( http://blog.boastr.net/ )
+ ウィンドウバーの場所を使わずに、ウィンドウの移動やリサイズができる
+
+* HyperSwitch ( http://bahoom.com/hyperswitch )
+ ウィンドウ単位でアプリケーション切り替えができる
+
+* Scroll Reverser ( http://bahoom.com/hyperswitch )
+ 外付けマウスのスクロールと、本体タッチパッドのナチュラルスクロール方向を共存させる
+
+
 ## これから試してみる便利そうなアプリ
 
 * Kool Clip ( http://www.kudang.com/koolclip/download.html )
