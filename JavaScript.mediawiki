@@ -1,0 +1,27 @@
+ (adsbygoogle = window.adsbygoogle || []).push({});
+の解釈。
+
+<code>( adsbygoogle = window.adsbygoogle || [] ) </code>を一般化して <code> var hoge = ( a = b || c ) </code>
+とした時に、hogeが何になるかを考える。
+
+'''='''と'''||''' の優先度は'''||'''の方が高いので(※1)、カッコで優先付けすると
+ var hoge = ( a = ( b || c ) )
+
+'''||''' の定義「左側のオペランドを評価して、trueに変換できる場合は、そのまま変換せずに返す」(※2) により、「bがtrue(存在すれば?)b、そうでなければcをaに代入する」
+という操作がされるので、
+ var hoge = ( a = x )
+となる。
+
+'''=''' オペランドが返すのは、''x'' なので(※3)、''hoge''には''x''が入る。
+
+以上の考察から、
+ ( adsbygoogle = window.adsbygoogle || [] ).push({});
+は、
+# window.adsbygoogle が定義されていれば グローバル変数 adsbygoogle に window.adsbygoogle に代入して、空オブジェクトを引数にpushメソッド実行
+#. window.adsbygoogle が定義されていなければ、グローバル変数 adsbygoogle に空配列を代入して、空オブジェクトを引数にpushメソッド実行
+
+と思われます。
+
+※1 サイ本 第6版 p.66 <br/>
+※2 サイ本 第6版 p.81 <br/>
+※3 Ecma Script 5.1 Edition p.85 http://www.ecma-international.org/publications/standards/Ecma-262.htm <br/>
