@@ -1,3 +1,4 @@
+Stylish用
 ```
 @namespace url(http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul);
 
@@ -31,4 +32,26 @@
   color: #eee !important;
   background-color: #333 !important;
 }
+```
+
+引用部分のカラーは Library/Thunderbird/Profiles/profile/chrome/userContent.css を以下の内容で作成する
+```
+@charset "utf-8";
+@namespace url(http://www.w3.org/1999/xhtml);
+
+blockquote[type=cite] {
+   color: #aaa !important;
+   border-color: #aaa !important;
+}
+
+blockquote[type=cite] > blockquote {
+   color: #999 !important;
+   border-color: #999 !important;
+}
+
+blockquote[type=cite] > blockquote > blockquote {
+   color: #777 !important;
+   border-color: #777 !important;
+}
+
 ```
